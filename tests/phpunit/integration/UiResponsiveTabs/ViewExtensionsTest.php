@@ -23,27 +23,27 @@ class ViewExtensionsTest extends IntegrationTestCase {
     }
 
     public function testPluginIsActive(): void {
-        $plugin = elgg_get_plugin_from_id('ui_responsive_tabs');
+        $plugin = \elgg_get_plugin_from_id('ui_responsive_tabs');
         $this->assertNotNull($plugin, 'ui_responsive_tabs plugin should be installed');
         $this->assertTrue($plugin->isActive(), 'ui_responsive_tabs plugin should be active');
     }
 
     public function testTabsCssViewExists(): void {
         $this->assertTrue(
-            elgg_view_exists('elements/navigation/tabs.css'),
+            \elgg_view_exists('elements/navigation/tabs.css'),
             'The tabs.css view provided by the plugin should exist'
         );
     }
 
     public function testTabsJsViewExists(): void {
         $this->assertTrue(
-            elgg_view_exists('elements/navigation/tabs.js'),
+            \elgg_view_exists('elements/navigation/tabs.js'),
             'The tabs.js view provided by the plugin should exist'
         );
     }
 
     public function testTabsCssRendersNonEmpty(): void {
-        $output = elgg_view('elements/navigation/tabs.css');
+        $output = \elgg_view('elements/navigation/tabs.css');
         $this->assertIsString($output);
         $this->assertNotEmpty(trim($output), 'tabs.css should produce non-empty CSS');
         $this->assertStringContainsString(
@@ -54,7 +54,7 @@ class ViewExtensionsTest extends IntegrationTestCase {
     }
 
     public function testTabsJsRendersNonEmpty(): void {
-        $output = elgg_view('elements/navigation/tabs.js');
+        $output = \elgg_view('elements/navigation/tabs.js');
         $this->assertIsString($output);
         $this->assertNotEmpty(trim($output), 'tabs.js should produce non-empty JS');
         $this->assertStringContainsString(
@@ -68,7 +68,7 @@ class ViewExtensionsTest extends IntegrationTestCase {
         // The plugin registers tabs.css as an extension of elements/components.css
         // via elgg-plugin.php. Rendering components.css should therefore contain
         // the tabs.css payload.
-        $components = elgg_view('elements/components.css');
+        $components = \elgg_view('elements/components.css');
         $this->assertIsString($components);
         $this->assertStringContainsString(
             '.elgg-tabs',
@@ -79,7 +79,7 @@ class ViewExtensionsTest extends IntegrationTestCase {
 
     public function testTabsJsExtendsElggJs(): void {
         // tabs.js is registered as a view extension of elgg.js.
-        $elggJs = elgg_view('elgg.js');
+        $elggJs = \elgg_view('elgg.js');
         $this->assertIsString($elggJs);
         $this->assertStringContainsString(
             'elgg-tabs',
@@ -90,7 +90,7 @@ class ViewExtensionsTest extends IntegrationTestCase {
 
     public function testCoreTabsMenuViewRendersWithPluginActive(): void {
         // Regression guard: the plugin should not break core menu rendering.
-        $output = elgg_view_menu('filter', [
+        $output = \elgg_view_menu('filter', [
             'items' => [
                 \ElggMenuItem::factory([
                     'name' => 'all',
