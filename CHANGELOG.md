@@ -1,5 +1,9 @@
 ## Elgg 7.x Migration (2026-05-09)
 
+- Frontend ESM: renamed `elements/navigation/tabs.js` to `tabs.mjs` (Elgg 7
+  only registers `.mjs` views in the importmap) and replaced the `elgg.js` view
+  extension with a `UiResponsiveTabs\Bootstrap` that imports the module via
+  `elgg_import_esm('elements/navigation/tabs')`
 - Bumped `elgg/elgg` requirement to `~7.0.0`, `php` to `>=8.3`
 - Docker test stack added for Elgg 7.x (docker/elgg7/) with PHP 8.3, MySQL 8.0
 - No CSS Crush syntax present — native CSS already in use

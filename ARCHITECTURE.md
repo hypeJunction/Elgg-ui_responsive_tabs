@@ -2,22 +2,24 @@
 
 ## Summary
 
-ui_responsive_tabs provides responsive tab navigation for Elgg by injecting
-CSS and JS view extensions into Elgg's asset pipeline. No PHP logic.
+ui_responsive_tabs provides responsive tab navigation for Elgg by injecting a
+CSS view extension into Elgg's asset pipeline and importing a small ES module
+on every page. Minimal PHP logic (bootstrap only).
 
 ## View Extensions
 
 | Extends | With |
 |---------|------|
 | `elements/components.css` | `elements/navigation/tabs.css` |
-| `elgg.js` | `elements/navigation/tabs.js` |
 
-## JS (ESM, Elgg 6.x)
+## JS (ESM, Elgg 7.x)
 
-`elements/navigation/tabs.js` uses an ES module (`import $ from 'jquery'`).
-RequireJS/AMD was removed in Elgg 6.x. On click of a selected tab/filter item,
-it toggles `elgg-state-active` on the parent `<ul>`, which collapses/expands
-the menu on narrow viewports.
+`elements/navigation/tabs.mjs` is an ES module (`import $ from 'jquery'`).
+Elgg 7 only registers `.mjs` views into the importmap, so the module is named
+`.mjs` and imported globally via `\elgg_import_esm('elements/navigation/tabs')`
+from `UiResponsiveTabs\Bootstrap::init()` (the old `elgg.js` view extension is
+gone). On click of a selected tab/filter item, it toggles `elgg-state-active`
+on the parent `<ul>`, which collapses/expands the menu on narrow viewports.
 
 ## Dependencies
 
@@ -52,3 +54,6 @@ None — leaf plugin.
 - No ElggObject direct instantiation (no abstract class changes needed).
 - No notification handler classes referenced (no renames needed).
 - No data migration needed.
+- Frontend ESM: `tabs.js` renamed to `tabs.mjs` (Elgg 7 only registers `.mjs`
+  in the importmap). The `elgg.js` view extension was replaced by a
+  `UiResponsiveTabs\Bootstrap` that calls `\elgg_import_esm()` on `init`.
