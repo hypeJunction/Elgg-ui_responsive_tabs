@@ -1,6 +1,8 @@
 <?php
 
 return [
+	'bootstrap' => \UiResponsiveTabs\Bootstrap::class,
+
 	'plugin' => [
 		'id' => 'ui_responsive_tabs',
 		'name' => 'Responsive Tabs',
@@ -13,9 +15,6 @@ return [
 	'view_extensions' => [
 		'elements/components.css' => [
 			'elements/navigation/tabs.css' => [],
-		],
-		'elgg.js' => [
-			'elements/navigation/tabs.js' => [],
 		],
 	],
 ];

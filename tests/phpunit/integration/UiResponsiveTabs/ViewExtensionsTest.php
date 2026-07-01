@@ -49,8 +49,8 @@ class ViewExtensionsTest extends IntegrationTestCase {
      */
     public function testTabsJsViewExists(): void {
         $this->assertTrue(
-            elgg_view_exists('elements/navigation/tabs.js'),
-            'The tabs.js view provided by the plugin should exist'
+            elgg_view_exists('elements/navigation/tabs.mjs'),
+            'The tabs.mjs ES module view provided by the plugin should exist'
         );
     }
 
@@ -72,13 +72,13 @@ class ViewExtensionsTest extends IntegrationTestCase {
      * @return void
      */
     public function testTabsJsRendersNonEmpty(): void {
-        $output = elgg_view('elements/navigation/tabs.js');
+        $output = elgg_view('elements/navigation/tabs.mjs');
         $this->assertIsString($output);
-        $this->assertNotEmpty(trim($output), 'tabs.js should produce non-empty JS');
+        $this->assertNotEmpty(trim($output), 'tabs.mjs should produce non-empty JS');
         $this->assertStringContainsString(
             'elgg-tabs',
             $output,
-            'tabs.js should reference the .elgg-tabs selector'
+            'tabs.mjs should reference the .elgg-tabs selector'
         );
     }
 
