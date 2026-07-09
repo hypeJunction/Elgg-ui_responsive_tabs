@@ -101,14 +101,16 @@ class ViewExtensionsTest extends IntegrationTestCase {
     /**
      * @return void
      */
-    public function testTabsJsExtendsElggJs(): void {
-        // tabs.js is registered as a view extension of elgg.js.
+    public function testTabsJsNotExtendedIntoElggJs(): void {
+        // Regression for commit 7d1d47d: prior to the Elgg 7 migration the tabs
+        // behaviour was a view extension of elgg.js. In Elgg 7 it loads as an ES
+        // module through the importmap instead, so elgg.js must NOT carry it.
         $elggJs = elgg_view('elgg.js');
         $this->assertIsString($elggJs);
-        $this->assertStringContainsString(
+        $this->assertStringNotContainsString(
             'elgg-tabs',
             $elggJs,
-            'elgg.js should include tabs.js content via view extension'
+            'elgg.js must not include tabs content on Elgg 7 — the module loads via the importmap'
         );
     }
 
